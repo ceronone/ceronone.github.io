@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ceronone</title>
+    <title>CERONONE</title>
     <style>
         body, html {
             margin: 0;
@@ -13,6 +13,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            background-color: #ffffff;
         }
 
         #image-container {
@@ -27,39 +28,30 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        img.loaded {
+            opacity: 1;
         }
     </style>
 </head>
 <body>
     <div id="image-container">
-        <img id="main-image" src="" alt="Ceronone">
+        <img id="main-image" src="logo.jpg" alt="CERONONE">
     </div>
 
     <script>
         const imgElement = document.getElementById('main-image');
-        
-        let lastState = null;
 
-        function updateState() {
-            const now = new Date();
-            const utcHour = now.getUTCHours();
-            const isDaytime = utcHour >= 6 && utcHour < 18;
-            
-            if (lastState !== isDaytime) {
-                lastState = isDaytime;
-                
-                if (isDaytime) {
-                    imgElement.src = 'on.jpg';
-                    document.body.style.backgroundColor = '#ffffff'; 
-                } else {
-                    imgElement.src = 'off.jpg';
-                    document.body.style.backgroundColor = '#313131'; 
-                }
-            }
+        if (imgElement.complete) {
+            imgElement.classList.add('loaded');
+        } else {
+            imgElement.addEventListener('load', () => {
+                imgElement.classList.add('loaded');
+            });
         }
-
-        updateState();
-        setInterval(updateState, 60000);
     </script>
 </body>
 </html>
